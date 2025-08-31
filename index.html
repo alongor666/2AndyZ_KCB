@@ -1,0 +1,368 @@
+<!-- filename: index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3年级5班课程表 - 2025-2026学年上期</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'Arial', sans-serif;
+            background-color: #F5F5F5;
+            padding: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .schedule-wrapper {
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+        th, td {
+            padding: 8px 4px;
+            text-align: center;
+            border: 1.5px solid #bbb;
+            height: 44px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        th {
+            background: #4A5568;
+            color: white;
+            font-weight: bold;
+            font-size: 17px;
+        }
+        .time-slot {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+            font-size: 15px;
+            width: 90px;
+        }
+        .break-row {
+            background: #FFF3CD;
+            font-weight: bold;
+            color: #856404;
+            font-size: 15px;
+            height: 44px;
+        }
+        /* 课程名称颜色，与统计表一致 */
+        .subject { font-weight: bold; font-size: 16px; display: inline; }
+        .subject-chinese { color: #DC143C; }
+        .subject-math { color: #1E88E5; }
+        .subject-pe { color: #FF6F00; }
+        .subject-english { color: #43A047; }
+        .subject-science { color: #00ACC1; }
+        .subject-music { color: #E91E63; }
+        .subject-art { color: #9C27B0; }
+        .subject-labor { color: #795548; }
+        .subject-it { color: #607D8B; }
+        .subject-moral { color: #FF5722; }
+        .subject-class { color: #7B1FA2; }
+        .subject-other { color: #5D4037; }
+        .subject-feature { color: #00897B; }
+        .subject-reading { color: #5D4037; }
+        .subject-sandaqiu { color: #5D4037; }
+        .subject-shuwei { color: #00897B; }
+        .subject-shufa { color: #00897B; }
+        .subject-xinli { color: #00897B; }
+        .subject-shengming { color: #00897B; }
+        .subject-xiduben { color: #00897B; }
+        .special-note {
+            font-size: 13px;
+            color: #e74c3c;
+            display: inline;
+            margin-left: 4px;
+        }
+        /* 统计部分网格卡片样式 */
+        .weekly-stats {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        .weekly-title {
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            padding: 16px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stat-course { font-weight: bold; font-size: 16px; margin-bottom: 6px; white-space: pre-line; }
+        .stat-chinese { color: #DC143C; }
+        .stat-math { color: #1E88E5; }
+        .stat-pe { color: #FF6F00; }
+        .stat-english { color: #43A047; }
+        .stat-science { color: #00ACC1; }
+        .stat-music { color: #E91E63; }
+        .stat-art { color: #9C27B0; }
+        .stat-labor { color: #795548; }
+        .stat-it { color: #607D8B; }
+        .stat-moral { color: #FF5722; }
+        .stat-class { color: #7B1FA2; }
+        .stat-other { color: #5D4037; }
+        .stat-feature { color: #00897B; }
+        .stat-reading { color: #5D4037; }
+        .stat-sandaqiu { color: #5D4037; }
+        .stat-shuwei { color: #00897B; }
+        .stat-shufa { color: #00897B; }
+        .stat-xinli { color: #00897B; }
+        .stat-shengming { color: #00897B; }
+        .stat-xiduben { color: #00897B; }
+        .stat-count { font-size: 32px; font-weight: bold; margin-bottom: 2px; }
+        .stat-unit { font-size: 13px; color: #999; }
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                padding: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>课 程 表</h1>
+        <div class="subtitle">2025-2026学年上期课表（试行）- 3年级5班</div>
+        <div class="schedule-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="8%">节次</th>
+                        <th width="10%">时间</th>
+                        <th width="16%">星期一</th>
+                        <th width="16%">星期二</th>
+                        <th width="16%">星期三</th>
+                        <th width="16%">星期四</th>
+                        <th width="16%">星期五</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="7" class="break-row">上午 - 大课间 (8:20-8:50)</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td class="time-slot">8:50-9:30</td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                        <td><span class="subject subject-math">数学</span></td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                        <td><span class="subject subject-math">数学</span></td>
+                        <td><span class="subject subject-pe">体育</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="time-slot">9:45-10:25</td>
+                        <td><span class="subject subject-math">数学</span></td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                        <td><span class="subject subject-math">数学</span></td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                        <td><span class="subject subject-math">数学</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="time-slot">10:40-11:20</td>
+                        <td><span class="subject subject-pe">体育</span></td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                        <td><span class="subject subject-english">英语</span></td>
+                        <td><span class="subject subject-sandaqiu">三大球</span></td>
+                        <td><span class="subject subject-chinese">语文</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="break-row">眼操1 (11:20-11:35)</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="time-slot">11:35-12:15</td>
+                        <td><span class="subject subject-art">美术</span></td>
+                        <td><span class="subject subject-music">音乐</span></td>
+                        <td>
+                            <span class="subject subject-shuwei">思维(单)</span>
+                            <span class="subject subject-shufa special-note">书法(双)</span>
+                        </td>
+                        <td><span class="subject subject-reading">阅读</span></td>
+                        <td><span class="subject subject-science">科学</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="break-row">午休/午餐 (12:15-13:50)</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="time-slot">14:00-14:35</td>
+                        <td><span class="subject subject-music">音乐</span></td>
+                        <td><span class="subject subject-pe">体育</span></td>
+                        <td><span class="subject subject-pe">体育</span></td>
+                        <td><span class="subject subject-class">班会课</span></td>
+                        <td><span class="subject subject-it">信息技术</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" class="break-row">眼操2 (14:35-14:50)</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="time-slot">14:50-15:25</td>
+                        <td>
+                            <span class="subject subject-xinli">心理(双)</span>
+                            <span class="subject subject-shengming special-note">生命生态安全</span>
+                        </td>
+                        <td><span class="subject subject-english">英语</span></td>
+                        <td><span class="subject subject-moral">道德与法治</span></td>
+                        <td><span class="subject subject-science">科学</span></td>
+                        <td><span class="subject subject-english">英语</span></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="time-slot">15:40-16:10</td>
+                        <td></td>
+                        <td></td>
+                        <td><span class="subject subject-xiduben">习读本</span></td>
+                        <td><span class="subject subject-art">美术</span></td>
+                        <td><span class="subject subject-labor">劳动</span></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="time-slot">16:10-17:45</td>
+                        <td colspan="5" style="color: #999; font-size: 15px;">课后延时服务</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- 统计部分：网格卡片展示，每个课程都展示，课程名后加老师 -->
+        <div class="weekly-stats">
+            <div class="weekly-title">📈 周课时统计汇总</div>
+            <div class="stats-grid">
+                <div class="stat-card stat-chinese">
+                    <div class="stat-course">语文（熊笠）</div>
+                    <div class="stat-count">7</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-math">
+                    <div class="stat-course">数学（史乙茜）</div>
+                    <div class="stat-count">6</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-pe">
+                    <div class="stat-course">体育（李嘉奇）</div>
+                    <div class="stat-count">4</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-english">
+                    <div class="stat-course">英语（王玉莹）</div>
+                    <div class="stat-count">3</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-science">
+                    <div class="stat-course">科学（胡燕）</div>
+                    <div class="stat-count">2</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-music">
+                    <div class="stat-course">音乐（谢宛月）</div>
+                    <div class="stat-count">2</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-art">
+                    <div class="stat-course">美术（沈星辰）</div>
+                    <div class="stat-count">2</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-labor">
+                    <div class="stat-course">劳动（叶萌）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-it">
+                    <div class="stat-course">信息技术（刘学颖）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-moral">
+                    <div class="stat-course">道德与法治（熊笠）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-class">
+                    <div class="stat-course">班会课（熊笠）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-sandaqiu">
+                    <div class="stat-course">三大球（李嘉奇）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-reading">
+                    <div class="stat-course">阅读（熊笠）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-shuwei">
+                    <div class="stat-course">思维(单)（史乙茜）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-shufa">
+                    <div class="stat-course">书法(双)（熊笠）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-xinli">
+                    <div class="stat-course">心理(双)（张玉洁）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-shengming">
+                    <div class="stat-course">生命生态安全（熊姣）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+                <div class="stat-card stat-xiduben">
+                    <div class="stat-course">习读本（邓云彬）</div>
+                    <div class="stat-count">1</div>
+                    <div class="stat-unit">节/周</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
